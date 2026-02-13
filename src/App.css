@@ -1,0 +1,238 @@
+:root {
+  --pink: #ff6b8a;
+  --pink-dark: #ff4d6d;
+  --blue: #4d7ac7;
+  --cream: #fff4ee;
+  --ink: #1b1d2a;
+  --shadow: 0 18px 40px rgba(10, 10, 20, 0.35);
+}
+
+.edu-nsw-act-cursive {
+  font-family: 'Edu NSW ACT Cursive', cursive;
+  font-optical-sizing: auto;
+  font-weight: 500;
+  font-style: normal;
+}
+
+.page {
+  min-height: 100svh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(24px, 5vw, 56px);
+  background-image:
+    linear-gradient(140deg, rgba(11, 8, 20, 0.7), rgba(48, 16, 32, 0.35)),
+    var(--bg-url);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  position: relative;
+  overflow: hidden;
+}
+
+.page::after {
+  content: '';
+  position: absolute;
+  inset: -20% -10% 0 -10%;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255, 182, 193, 0.4), transparent 60%),
+    radial-gradient(circle at 80% 10%, rgba(255, 209, 102, 0.3), transparent 55%),
+    radial-gradient(circle at 50% 100%, rgba(255, 107, 138, 0.2), transparent 60%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.card {
+  position: relative;
+  z-index: 1;
+  width: min(92vw, 640px);
+  padding: clamp(24px, 4vw, 44px);
+  border-radius: 28px;
+  background: rgba(16, 16, 26, 0.7);
+  color: #fff;
+  text-align: center;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(10px);
+}
+
+.hero-cat {
+  width: clamp(180px, 40vw, 320px);
+  margin: 0 auto;
+  filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.35));
+}
+
+.title {
+  margin: 18px 0 8px;
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  line-height: 1.1;
+}
+
+.subtitle {
+  margin: 0;
+  font-size: clamp(1rem, 2.4vw, 1.2rem);
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.button-row {
+  margin-top: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  width: min(90vw, 420px);
+  min-height: 120px;
+  margin-inline: auto;
+}
+
+.button-row.escape-zone {
+  min-height: 160px;
+}
+
+.btn {
+  border: none;
+  border-radius: 999px;
+  padding: 12px 28px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 12px 20px rgba(0, 0, 0, 0.2);
+}
+
+.btn:focus-visible {
+  outline: 3px solid rgba(255, 209, 102, 0.75);
+  outline-offset: 2px;
+}
+
+.yes-btn {
+  background: linear-gradient(135deg, #ff6b8a, #ff8fb1);
+  color: #fff;
+}
+
+.yes-btn:hover {
+  box-shadow: 0 16px 26px rgba(255, 107, 138, 0.45);
+}
+
+.no-btn {
+  background: linear-gradient(135deg, #4d7ac7, #6b9be6);
+  color: #fff;
+}
+
+.no-floating {
+  position: absolute;
+  transition: left 0.18s ease, top 0.18s ease;
+  z-index: 2;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(9, 8, 14, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  z-index: 10;
+  backdrop-filter: blur(3px);
+  animation: fadeIn 0.2s ease;
+}
+
+.modal {
+  position: relative;
+  width: min(92vw, 460px);
+  padding: 28px 24px 24px;
+  border-radius: 24px;
+  background: #fff;
+  color: var(--ink);
+  text-align: center;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  animation: popIn 0.35s ease;
+}
+
+.modal-title {
+  margin: 16px 0 0;
+  font-size: clamp(1.4rem, 3.5vw, 2rem);
+  line-height: 1.2;
+  color: #2a1b2d;
+}
+
+.modal-cat {
+  width: 140px;
+  margin: 0 auto;
+}
+
+.close-btn {
+  margin-top: 20px;
+  background: linear-gradient(135deg, #ffd166, #ffe3a3);
+  color: #2c2438;
+}
+
+.heart-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.heart {
+  position: absolute;
+  bottom: -24px;
+  color: var(--pink-dark);
+  opacity: 0;
+  animation-name: floatUp;
+  animation-timing-function: ease-in;
+  animation-iteration-count: infinite;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(0) scale(0.8);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(-240px) scale(1.4);
+    opacity: 0;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes popIn {
+  0% {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@media (max-width: 540px) {
+  .card {
+    padding: 24px 18px 28px;
+  }
+
+  .button-row {
+    gap: 12px;
+    min-height: 130px;
+  }
+
+  .btn {
+    padding: 12px 22px;
+    font-size: 1rem;
+  }
+}
